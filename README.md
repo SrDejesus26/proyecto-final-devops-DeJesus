@@ -154,7 +154,7 @@ Depende del job 1.
 
 Depende del job 1 y solo corre en `push` a `main`. Publica el frontend estático (`public/`). Como Pages solo sirve archivos estáticos, esa versión no tiene API; el backend se despliega con la imagen de ghcr.io.
 
-### Protección de la rama
+### Rama de despliegue
 
 La rama `main` es la rama de despliegue: cada commit que pasa las pruebas genera una imagen nueva.
 
@@ -254,14 +254,14 @@ y ejecuta `docker compose up -d app`. Las etiquetas disponibles se ven en la pá
 
 ### Qué hacer si salta una alerta
 
-**`AppCaida`**
+**AppCaida**
 1. `docker compose ps -a` para ver si el contenedor está detenido.
 2. `docker compose logs app` para ver el motivo.
 3. `docker compose up -d app` para reiniciarlo.
 4. Si falla por puerto ocupado: `docker ps` e identificar el proceso o contenedor que usa el 3000.
 
-**`ErroresDelServidor`**
-1. En Grafana → Explore → Loki, filtra por `nivel":"error"` para ver el mensaje.
+**ErroresDelServidor**
+1. En Grafana → Explore → Loki, filtra por `"nivel":"error"` para ver el mensaje.
 2. Identifica la ruta y el commit que lo introdujo.
 3. Si es un cambio reciente, haz rollback a la etiqueta `sha-` anterior.
 
