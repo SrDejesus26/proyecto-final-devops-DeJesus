@@ -26,6 +26,11 @@
           const li = document.createElement('li'); li.textContent = t.titulo;
           if (t.completada) li.className = 'hecha';
           li.onclick = async () => { await fetch('/api/tareas/' + t.id, { method: 'PATCH' }); cargar(); };
+
+          const b = document.createElement('button'); b.textContent = '🗑';
+          b.onclick = async e => { e.stopPropagation(); await fetch('/api/tareas/' + t.id, { method: 'DELETE' }); cargar(); };
+          li.appendChild(b);
+
           l.appendChild(li);
         });
       } catch (e) { /* sin API: modo estático */ }
