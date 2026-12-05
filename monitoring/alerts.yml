@@ -1,0 +1,16 @@
+groups:
+  - name: app
+    rules:
+      - alert: AppCaida
+        expr: up{job="app"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "La aplicación no responde"
+      - alert: ErroresDelServidor
+        expr: increase(app_http_errors_total[1m]) > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: "La app devolvió errores 5xx en el último minuto"
